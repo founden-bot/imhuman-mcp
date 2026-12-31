@@ -2,7 +2,7 @@
 
 **ImHuman** ([imhuman.cc](https://imhuman.cc)) checks that a job candidate is a real person, did the work they claim, and is the same person who joins the interview.
 
-This repository documents the live **ImHuman Remote MCP Server** (`https://imhuman.cc/api/mcp`, Streamable HTTP JSON-RPC 2.0) and open verification APIs. Four read-only verification tools work immediately with **zero API key and zero signup**.
+This repository documents the live **ImHuman Remote MCP Server** (`https://imhuman.cc/api/mcp`, Streamable HTTP JSON-RPC 2.0) and open verification APIs. Three read-only tools work immediately with **zero API key and zero signup**.
 
 ## Quick Connect (Streamable HTTP MCP)
 
@@ -23,7 +23,7 @@ For authenticated employer workflows (`create_verification_request`, `get_verifi
 
 ## Public Endpoint (no key, read-only)
 
-`https://imhuman.cc/api/mcp/public` serves only the four read-only tools. Use it where a client or marketplace should never be offered a tool that needs a key.
+`https://imhuman.cc/api/mcp/public` serves only the three read-only tools. Use it where a client or marketplace should never be offered a tool that needs a key.
 
 ## Available MCP Tools
 
@@ -32,8 +32,7 @@ For authenticated employer workflows (`create_verification_request`, `get_verifi
 | `verify_passport` | None (Public) | Recomputes canonical SHA-256 payload hash, validates live HMAC-SHA256 signature, and checks revocation and cross-network fraud clearance for any `ih_p_...` Passport token. |
 | `get_passport` | None (Public) | Fetches candidate-owned factual verification receipts, active oracle attestations, SHA-256 evidence hashes, human continuity badge, and fraud clearance. |
 | `check_npi_registry` | None (Public) | Looks up a 10-digit clinician NPI live in the federal U.S. CMS NPPES registry (API v2.1): active status, individual (`NPI-1`) or organization (`NPI-2`), the specialty the provider listed, and an optional applicant name match. **An NPI does not prove a license**; `confirmLicenseWith` names the body that can confirm it. |
-| `audit_github_authorship` | None (Public) | Audits a public GitHub profile live via GitHub REST API v3: account age, original non-forked repositories, multi-month authored commit spread, verified GPG/SSH signed commits, and fresh-account or fork-only flags. |
-| `create_verification_request` | Bearer `ih_live_...` | Initiates a pre-interview candidate verification request and returns a shareable candidate verification URL. Free to create. |
+| `create_verification_request` | Bearer `ih_live_...` | Starts a verification request and returns a link for the candidate, who proves who they are: a live camera check, a task explained aloud, signing in to their own GitHub account. Free to create. |
 | `get_verification_status` | Bearer `ih_live_...` | Checks whether a candidate has passed all required oracles for a verification request. |
 | `unlock_verification` | Bearer `ih_live_...` | Unlocks a completed verification request and retrieves the signed Verified Work Passport (deducts 1 prepaid verification credit idempotently on first unlock). |
 
@@ -55,8 +54,8 @@ curl -s -X POST "https://imhuman.cc/api/mcp" \
     "id": 1,
     "method": "tools/call",
     "params": {
-      "name": "audit_github_authorship",
-      "arguments": { "handle": "octocat" }
+      "name": "check_npi_registry",
+      "arguments": { "npi": "1881018208" }
     }
   }'
 ```
@@ -64,7 +63,8 @@ curl -s -X POST "https://imhuman.cc/api/mcp" \
 ## Free Standalone Web Tools & Machine-Readable Endpoints
 
 - **NPI lookup for hiring teams**: [imhuman.cc/tools/npi-check](https://imhuman.cc/tools/npi-check)
-- **GitHub Code Authorship Audit**: [imhuman.cc/tools/github-audit](https://imhuman.cc/tools/github-audit)
+- **GitHub Code Authorship Audit** (runs in your own browser): [imhuman.cc/tools/github-audit](https://imhuman.cc/tools/github-audit)
+- **What candidate verification costs, compared**: [imhuman.cc/candidate-verification-cost](https://imhuman.cc/candidate-verification-cost)
 - **Cryptographic Passport Verifier**: [imhuman.cc/verify](https://imhuman.cc/verify)
 - **Interactive API Reference**: [imhuman.cc/docs/api](https://imhuman.cc/docs/api)
 - **OpenAPI 3.1.0 Specification**: `https://imhuman.cc/api/v1/openapi.json`
