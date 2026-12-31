@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cc.imhuman/imhuman",
+  "title": "ImHuman Candidate Verification",
+  "description": "Verify cryptographic Work Passports, check U.S. CMS NPPES clinician NPIs live, and audit GitHub code authorship.",
+  "version": "1.0.0",
+  "websiteUrl": "https://imhuman.cc/docs/api",
+  "repository": {
+    "url": "https://github.com/founden-bot/imhuman-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://imhuman.cc/apple-icon",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://imhuman.cc/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer ih_live_... API key (required only for employer create_verification_request, get_verification_status, and unlock_verification tools; public verification tools work with no key).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
