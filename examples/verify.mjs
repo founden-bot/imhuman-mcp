@@ -11,7 +11,7 @@ async function callMcp(method, params = {}, id = 1) {
   return res.json();
 }
 
-const init = await callMcp("initialize", { protocolVersion: "2025-03-26" }, 1);
+const init = await callMcp("initialize", { protocolVersion: "2025-11-25" }, 1);
 console.log("Connected:", init.result.serverInfo);
 
 const list = await callMcp("tools/list", {}, 2);
@@ -26,7 +26,7 @@ console.log("GitHub Audit (@octocat):", gh.result.structuredContent.audit);
 
 const npi = await callMcp(
   "tools/call",
-  { name: "check_npi_registry", arguments: { npi: "1831348457" } },
+  { name: "check_npi_registry", arguments: { npi: "1881018208" } },
   4,
 );
-console.log("CMS NPPES Check (1831348457):", npi.result.structuredContent.record.providerName, "active=", npi.result.structuredContent.record.active);
+console.log("CMS NPPES Check (1881018208):", npi.result.structuredContent.record.providerName, "active=", npi.result.structuredContent.record.active);
