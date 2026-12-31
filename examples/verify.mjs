@@ -17,16 +17,9 @@ console.log("Connected:", init.result.serverInfo);
 const list = await callMcp("tools/list", {}, 2);
 console.log("Tools:", list.result.tools.map((t) => t.name).join(", "));
 
-const gh = await callMcp(
-  "tools/call",
-  { name: "audit_github_authorship", arguments: { handle: "octocat" } },
-  3,
-);
-console.log("GitHub Audit (@octocat):", gh.result.structuredContent.audit);
-
 const npi = await callMcp(
   "tools/call",
   { name: "check_npi_registry", arguments: { npi: "1881018208" } },
-  4,
+  3,
 );
 console.log("CMS NPPES Check (1881018208):", npi.result.structuredContent.record.providerName, "active=", npi.result.structuredContent.record.active);
