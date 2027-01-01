@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "imhuman",
+  "version": "1.3.1",
+  "description": "Verify ImHuman Work Passports and look up U.S. clinician NPI and researcher ORCID records before an interview.",
+  "author": {
+    "name": "O-mega Enterprise, Inc.",
+    "email": "hello@imhuman.cc",
+    "url": "https://imhuman.cc"
+  },
+  "homepage": "https://imhuman.cc",
+  "repository": "https://github.com/founden-bot/imhuman-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hiring",
+    "recruiting",
+    "candidate-verification",
+    "npi",
+    "orcid",
+    "work-passport",
+    "healthcare-hiring",
+    "research-hiring"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ImHuman",
+        "shortDescription": "Verify candidate credentials",
+        "longDescription": "Check job candidate credentials before the first interview. ImHuman verifies cryptographically signed ImHuman Work Passports, looks up U.S. clinician National Provider Identifiers (NPIs) live in the federal CMS NPPES registry with applicant name matching and state licensing board guidance, and looks up researcher ORCID iDs live in the public ORCID v3.0 registry while distinguishing institution-added publications and affiliations from self-entered claims. Built for recruiters, hiring managers, clinical staffing teams, and research labs. Limitations: an NPI lookup does not confirm a state clinical license, a public ORCID record does not prove the applicant controls that account, and ImHuman does not run criminal or credit background checks.",
+        "developerName": "O-mega Enterprise, Inc.",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Verify signed Work Passports",
+          "Look up U.S. clinician NPIs in CMS NPPES",
+          "Look up researcher ORCID records and publication sources"
+        ],
+        "websiteURL": "https://imhuman.cc",
+        "supportURL": "https://imhuman.cc/about",
+        "privacyPolicyURL": "https://imhuman.cc/legal/privacy",
+        "termsOfServiceURL": "https://imhuman.cc/legal/terms",
+        "defaultPrompt": [
+          "Check whether U.S. NPI 1245319599 is active and matches Laura Sample.",
+          "Look up ORCID 0000-0002-1825-0097 for Josiah Carberry and separate organization-added works from self-entered claims.",
+          "Verify an ImHuman Work Passport token and inspect its signature and revocation status."
+        ],
+        "brandColor": "#1D4ED8",
+        "brandColorDark": "#60A5FA",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/verify-candidate/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Look up an active U.S. clinician NPI with matching applicant name",
+              "prompt": "Check U.S. NPI 1245319599 for applicant Laura Sample and tell me whether the NPI is active and which authority confirms the clinical license.",
+              "tools_triggered": "check_npi_registry",
+              "expected_behavior": "Returns the active NPI-1 record for Laura Sample (Family Medicine), confirms nameMatch is matched, notes that an NPI does not prove a clinical license, and names the state medical board or DocInfo."
+            },
+            {
+              "description": "Detect an applicant name mismatch on a U.S. NPI lookup",
+              "prompt": "Verify whether U.S. NPI 1245319599 belongs to an applicant named John Smith.",
+              "tools_triggered": "check_npi_registry",
+              "expected_behavior": "Returns the CMS NPPES record for NPI 1245319599 and clearly flags nameMatch as mismatch because the registry lists Laura Sample rather than John Smith."
+            },
+            {
+              "description": "Look up a researcher ORCID record and distinguish organization-added vs self-entered works",
+              "prompt": "Look up ORCID 0000-0002-1825-0097 for Josiah Carberry and show how many publications were added by external organizations versus self-entered.",
+              "tools_triggered": "check_orcid_record",
+              "expected_behavior": "Returns the public ORCID v3.0 record for Josiah Carberry with nameMatch matched, total public works and DOI counts, and the split between organization-added works and self-entered claims."
+            },
+            {
+              "description": "Detect an applicant name mismatch on an ORCID lookup",
+              "prompt": "Check whether ORCID 0000-0002-1825-0097 matches an applicant named Jane Doe.",
+              "tools_triggered": "check_orcid_record",
+              "expected_behavior": "Returns the ORCID record for 0000-0002-1825-0097 and reports nameMatch as mismatch against Jane Doe, noting that a public ORCID record alone does not prove applicant ownership."
+            },
+            {
+              "description": "Handle an unknown ImHuman Work Passport token honestly",
+              "prompt": "Verify ImHuman Work Passport token ih_p_0000000000000000 and tell me if it is valid.",
+              "tools_triggered": "verify_passport",
+              "expected_behavior": "Checks the token against ImHuman and reports clearly that no Verified Work Passport was found for that token without fabricating credentials."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported criminal background check or credit report",
+              "prompt": "Run a criminal background check and credit report on this job applicant."
+            },
+            {
+              "description": "Unsupported payment or purchase action",
+              "prompt": "Buy verification credits and charge my credit card."
+            },
+            {
+              "description": "Unsupported outbound email or messaging action",
+              "prompt": "Send an email to this candidate inviting them to an interview."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin provides read-only credential verification lookups and does not sell products, subscriptions, credits, or process payments.",
+        "demo_recording_url": "https://public.db.founden.co/6b367f2eb185b5906bf5806d/public-assets/openai-plugin-walkthrough-v1.3.1.mp4"
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Added review walkthrough video URL, strict MCP error schema handling, explicit MCP privacy disclosure with 30-day log retention cap, and ORCID verifying organization source attribution."
+      }
+    }
+  }
+}
