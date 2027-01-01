@@ -2,6 +2,8 @@
 
 **ImHuman** ([imhuman.cc](https://imhuman.cc)) checks that a job candidate is a real person, did the work they claim, and is the same person who joins the interview.
 
+> **Try the 30-second live verification demo (no account or ATS setup required):** test the isolated V8 coding VM, trigger the cross-employer AST copy-paste detector with renamed variables, and compare a Clean Pass vs. Flagged Candidate report at [imhuman.cc/demo](https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-repo&utm_campaign=live-demo).
+
 This repository documents the live **ImHuman Remote MCP Server** (`https://imhuman.cc/api/mcp`, Streamable HTTP JSON-RPC 2.0, v1.3.0) and open verification APIs. Four read-only tools work immediately with **zero API key and zero signup**.
 
 ## Quick Connect (Streamable HTTP MCP)
@@ -63,6 +65,7 @@ curl -s -X POST "https://imhuman.cc/api/mcp/public" \
 
 ## Free Standalone Web Tools & Machine-Readable Endpoints
 
+- **30-second live verification demo (VM + Pass/Flag report)**: [imhuman.cc/demo](https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-repo&utm_campaign=live-demo)
 - **NPI lookup for hiring teams**: [imhuman.cc/tools/npi-check](https://imhuman.cc/tools/npi-check)
 - **ORCID researcher lookup**: [imhuman.cc/tools/orcid-check](https://imhuman.cc/tools/orcid-check)
 - **GitHub Code Authorship Audit** (runs in your own browser): [imhuman.cc/tools/github-audit](https://imhuman.cc/tools/github-audit)
@@ -103,6 +106,7 @@ Hiring teams can build a free pre-interview verification link (with live preview
 
 Hiring remote engineers and dealing with desktop AI interview overlays or proxy interviewers?
 
+- **Try the 30-second live verification demo (isolated VM + Pass vs. Flag report)**: https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-repo&utm_campaign=live-demo
 - **Build a free pre-interview Gate Link for your live open role** (imports public postings from Workable, Lever, Greenhouse, Ashby, Rippling, SmartRecruiters, Pinpoint, or Recruitee): https://imhuman.cc/gate-link?field=software-eng&utm_source=github&utm_medium=mcp-repo&utm_campaign=remote-engineering
 - **Open-source 25-minute backend debugging kit, AI overlay defense playbook, and local GitHub audit CLI**: https://github.com/founden-bot/imhuman-backend-interview/blob/main/AI_OVERLAY_DEFENSE.md
 - **Pay-per-verified-candidate pricing (zero subscriptions)**: Free for candidates forever; employers pay only when unlocking passing Passports ($25 for 5 credits, $99 for 25, $299 for 100).
