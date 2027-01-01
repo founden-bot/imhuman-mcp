@@ -83,3 +83,18 @@ curl -s -X POST "https://imhuman.cc/api/mcp/public" \
 ## License
 
 MIT License. See [LICENSE](./LICENSE).
+
+## Create a Verification Link for Your Job Post
+
+Hiring teams can build a free pre-interview verification link (with live preview of what candidates see and copy-paste job post text) at [imhuman.cc/gate-link](https://imhuman.cc/gate-link). Candidates verify once for free; employers pay strictly per verified candidate unlocked ($2.99 to $5.00 via one-time credit packs, zero subscriptions).
+
+## One-Click Connect & Discovery Manifests
+
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ImHuman&connectorUrl=https%3A%2F%2Fimhuman.cc%2Fapi%2Fmcp%2Fpublic)
+
+- **Public keyless MCP endpoint:** `https://imhuman.cc/api/mcp/public`
+- **Full employer MCP endpoint (Bearer):** `https://imhuman.cc/api/mcp`
+- **MCP Server Card (SEP-1649):** `https://imhuman.cc/.well-known/mcp/server-card.json`
+- **AI Catalog Manifest:** `https://imhuman.cc/.well-known/ai-catalog.json`
+- **A2A Agent Card:** `https://imhuman.cc/.well-known/agent-card.json`
+- **Portable Agent Plugin:** `plugin.json`, `mcp.json`, and `skills/verify-candidate/SKILL.md` in this repository.
