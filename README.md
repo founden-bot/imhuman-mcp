@@ -98,3 +98,11 @@ Hiring teams can build a free pre-interview verification link (with live preview
 - **AI Catalog Manifest:** `https://imhuman.cc/.well-known/ai-catalog.json`
 - **A2A Agent Card:** `https://imhuman.cc/.well-known/agent-card.json`
 - **Portable Agent Plugin:** `plugin.json`, `mcp.json`, and `skills/verify-candidate/SKILL.md` in this repository.
+
+## Remote Engineering Screening (AI Overlays & Proxy Candidates)
+
+Hiring remote engineers and dealing with desktop AI interview overlays or proxy interviewers?
+
+- **Build a free pre-interview Gate Link for your live open role** (imports public postings from Workable, Lever, Greenhouse, Ashby, Rippling, SmartRecruiters, Pinpoint, or Recruitee): https://imhuman.cc/gate-link?field=software-eng&utm_source=github&utm_medium=mcp-repo&utm_campaign=remote-engineering
+- **Open-source 25-minute backend debugging kit, AI overlay defense playbook, and local GitHub audit CLI**: https://github.com/founden-bot/imhuman-backend-interview/blob/main/AI_OVERLAY_DEFENSE.md
+- **Pay-per-verified-candidate pricing (zero subscriptions)**: Free for candidates forever; employers pay only when unlocking passing Passports ($25 for 5 credits, $99 for 25, $299 for 100).
