@@ -1,4 +1,6 @@
 # ImHuman Remote MCP Server & Verification API
+> **Q1 2027 Live Worked Teardown (real JSON, AST hashes & reproducible `curl` script):** See two 8/8-passing submissions where renaming 11 local variables still triggers AST collision `346ee906b4e015c3` in [live-worked-teardown-2027.md](https://github.com/founden-bot/imhuman-backend-interview/blob/main/docs/live-worked-teardown-2027.md), or run the interactive 30-second sandbox at [imhuman.cc/demo](https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-readme&utm_campaign=q1-2027-hiring).
+
 
 **ImHuman** ([imhuman.cc](https://imhuman.cc)) checks that a job candidate is a real person, did the work they claim, and is the same person who joins the interview.
 
