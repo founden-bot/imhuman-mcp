@@ -6,6 +6,8 @@
 
 > **Try the 30-second live verification demo (no account or ATS setup required):** test the isolated V8 coding VM, trigger the cross-employer AST copy-paste detector with renamed variables, and compare a Clean Pass vs. Flagged Candidate report at [imhuman.cc/demo](https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-repo&utm_campaign=live-demo).
 
+> **For Spring 2027 CS courses, academic integrity offices & journal editors:** run the zero-install [ImHuman Authorship & Verification Lab](https://founden-bot.github.io/imhuman-authorship-lab/) (also runnable in [StackBlitz](https://stackblitz.com/github/founden-bot/imhuman-authorship-lab)) with live structural AST clone detection, live ORCID v3.0 institutional provenance audit, and a drop-in GitHub Classroom Action (`founden-bot/imhuman-authorship-lab@v1.1.0`). Verified 100% maintainer status on [mcptry.com/servers/cc.imhuman/imhuman](https://mcptry.com/servers/cc.imhuman/imhuman).
+
 This repository documents the live **ImHuman Remote MCP Server** (`https://imhuman.cc/api/mcp`, Streamable HTTP JSON-RPC 2.0, v1.4.0) and open verification APIs. Six read-only tools work immediately with **zero API key and zero signup**.
 
 ## Quick Connect (Streamable HTTP MCP)
