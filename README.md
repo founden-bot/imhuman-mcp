@@ -4,7 +4,7 @@
 
 > **Try the 30-second live verification demo (no account or ATS setup required):** test the isolated V8 coding VM, trigger the cross-employer AST copy-paste detector with renamed variables, and compare a Clean Pass vs. Flagged Candidate report at [imhuman.cc/demo](https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-repo&utm_campaign=live-demo).
 
-This repository documents the live **ImHuman Remote MCP Server** (`https://imhuman.cc/api/mcp`, Streamable HTTP JSON-RPC 2.0, v1.3.0) and open verification APIs. Four read-only tools work immediately with **zero API key and zero signup**.
+This repository documents the live **ImHuman Remote MCP Server** (`https://imhuman.cc/api/mcp`, Streamable HTTP JSON-RPC 2.0, v1.4.0) and open verification APIs. Six read-only tools work immediately with **zero API key and zero signup**.
 
 ## Quick Connect (Streamable HTTP MCP)
 
@@ -25,7 +25,7 @@ For authenticated employer workflows (`create_verification_request`, `get_verifi
 
 ## Public Endpoint (no key, read-only)
 
-`https://imhuman.cc/api/mcp/public` serves only the four read-only tools. Use it where a client or marketplace should never be offered a tool that needs a key.
+`https://imhuman.cc/api/mcp/public` serves only the six read-only keyless tools. Use it where a client or marketplace should never be offered a tool that needs a key.
 
 ## Available MCP Tools
 
@@ -35,6 +35,8 @@ For authenticated employer workflows (`create_verification_request`, `get_verifi
 | `get_passport` | None (Public) | Fetches candidate-owned factual verification receipts, active oracle attestations, SHA-256 evidence hashes, human continuity badge, and fraud clearance. |
 | `check_npi_registry` | None (Public) | Looks up a 10-digit clinician NPI live in the federal U.S. CMS NPPES registry (API v2.1): active status, individual (`NPI-1`) or organization (`NPI-2`), the specialty the provider listed, and an optional applicant name match. **An NPI does not prove a license**; `confirmLicenseWith` names the body that can confirm it. |
 | `check_orcid_record` | None (Public) | Looks up a 16-character researcher ORCID iD live in the public ORCID v3.0 registry: claimed status, applicant name match, publication and DOI counts, and separates organization-added works and affiliations (`source-client-id`) from self-entered claims. |
+| `prepare_gate_link` | None (Public) | Parses a live public ATS job URL (Workable, Lever, Greenhouse, Ashby, Rippling, SmartRecruiters, Pinpoint, Recruitee, Breezy HR, JazzHR, Jobvite, or Teamtailor) or role details into a pre-filled ImHuman Gate Link URL, copy-paste job post blurb, candidate invitation, and one-time USD credit quote. |
+| `estimate_verification_cost` | None (Public) | Calculates exact one-time USD credit pack pricing for a shortlist size (zero subscriptions, $0 for candidates, $0 for incomplete/failed attempts, credits valid 12 months). |
 | `create_verification_request` | Bearer `ih_live_...` | Starts a verification request and returns a link for the candidate, who proves who they are: a live camera check, a task explained aloud, signing in to their own GitHub account. Free to create. |
 | `get_verification_status` | Bearer `ih_live_...` | Checks whether a candidate has passed all required oracles for a verification request. |
 | `unlock_verification` | Bearer `ih_live_...` | Unlocks a completed verification request and retrieves the signed Verified Work Passport (deducts 1 prepaid verification credit idempotently on first unlock). |
@@ -57,8 +59,8 @@ curl -s -X POST "https://imhuman.cc/api/mcp/public" \
     "id": 1,
     "method": "tools/call",
     "params": {
-      "name": "check_orcid_record",
-      "arguments": { "orcid": "0000-0002-1825-0097", "candidate_name": "Josiah Carberry" }
+      "name": "estimate_verification_cost",
+      "arguments": { "shortlist_size": 10 }
     }
   }'
 ```
@@ -80,7 +82,7 @@ curl -s -X POST "https://imhuman.cc/api/mcp/public" \
 ## Pricing & Scope
 
 - **Candidates**: $0 forever. Candidates own their Verified Work Passport and can revoke it at any time.
-- **Employers & ATS Partners**: Zero subscriptions. Pay strictly per verified candidate with prepaid credits (valid 12 months). See [imhuman.cc/pricing](https://imhuman.cc/pricing).
+- **Employers & ATS Partners**: Zero subscriptions. Pay strictly per verified candidate with one-time prepaid credits (valid 12 months). Buy directly on Stripe at [imhuman.cc/pricing](https://imhuman.cc/pricing) with no upfront account setup required ($25 for 5 credits, $99 for 25, $299 for 100).
 - **Non-FCRA Boundary**: ImHuman is a candidate-owned factual attestation clearinghouse and is not a Consumer Reporting Agency under the Fair Credit Reporting Act (15 U.S.C. 1681).
 
 ## License
@@ -89,7 +91,7 @@ MIT License. See [LICENSE](./LICENSE).
 
 ## Create a Verification Link for Your Job Post
 
-Hiring teams can build a free pre-interview verification link (with live preview of what candidates see and copy-paste job post text) at [imhuman.cc/gate-link](https://imhuman.cc/gate-link). Candidates verify once for free; employers pay strictly per verified candidate unlocked ($2.99 to $5.00 via one-time credit packs, zero subscriptions).
+Hiring teams can build a free pre-interview verification link (importing live public postings from Workable, Lever, Greenhouse, Ashby, Rippling, SmartRecruiters, Pinpoint, Recruitee, Breezy HR, JazzHR, Jobvite, or Teamtailor) at [imhuman.cc/gate-link](https://imhuman.cc/gate-link). Candidates verify once for free; employers pay strictly per verified candidate unlocked ($2.99 to $5.00 via one-time credit packs, zero subscriptions).
 
 ## One-Click Connect & Discovery Manifests
 
@@ -107,7 +109,7 @@ Hiring teams can build a free pre-interview verification link (with live preview
 Hiring remote engineers and dealing with desktop AI interview overlays or proxy interviewers?
 
 - **Try the 30-second live verification demo (isolated VM + Pass vs. Flag report)**: https://imhuman.cc/demo?utm_source=github&utm_medium=mcp-repo&utm_campaign=live-demo
-- **Build a free pre-interview Gate Link for your live open role** (imports public postings from Workable, Lever, Greenhouse, Ashby, Rippling, SmartRecruiters, Pinpoint, or Recruitee): https://imhuman.cc/gate-link?field=software-eng&utm_source=github&utm_medium=mcp-repo&utm_campaign=remote-engineering
+- **Build a free pre-interview Gate Link for your live open role** (12 ATS platforms supported natively): https://imhuman.cc/gate-link?field=software-eng&utm_source=github&utm_medium=mcp-repo&utm_campaign=remote-engineering
 - **Open-source 25-minute backend debugging kit, AI overlay defense playbook, and local GitHub audit CLI**: https://github.com/founden-bot/imhuman-backend-interview/blob/main/AI_OVERLAY_DEFENSE.md
 - **Pay-per-verified-candidate pricing (zero subscriptions)**: Free for candidates forever; employers pay only when unlocking passing Passports ($25 for 5 credits, $99 for 25, $299 for 100).
 
