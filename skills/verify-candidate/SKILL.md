@@ -1,9 +1,9 @@
 ---
 name: verify-candidate
-description: Verify ImHuman Work Passports, look up U.S. clinician NPIs in CMS NPPES, and look up researcher ORCID records with honest scope limits.
+description: Verify ImHuman Work Passports, look up U.S. clinician NPIs in CMS NPPES, look up researcher ORCID records, prepare 12-ATS pre-interview Gate Links, and estimate one-time credit pack pricing with honest scope limits.
 ---
 
-Use the ImHuman tools when a user asks to verify an ImHuman Work Passport token (`ih_p_...`), check a U.S. clinician's 10-digit NPI number, or inspect a researcher's 16-character ORCID iD before an interview.
+Use the ImHuman tools when a user asks to verify an ImHuman Work Passport token (`ih_p_...`), check a U.S. clinician's 10-digit NPI number, inspect a researcher's 16-character ORCID iD, prepare a pre-interview Gate Link for an open role or ATS job URL, or estimate verification credit pack costs before an interview.
 
 ## How to report results accurately
 
@@ -18,3 +18,10 @@ Use the ImHuman tools when a user asks to verify an ImHuman Work Passport token 
 3. **Researcher ORCID Records (`check_orcid_record`):**
    - Report the public researcher name, claimed status, `nameMatch` result, publication and DOI counts, and clearly distinguish organization-added entries (`verifiedByOrg: true`, added by a trusted publisher or institution) from self-entered entries (`verifiedByOrg: false`).
    - Always note that a public ORCID record shows a researcher's history but does not by itself prove the applicant controls that ORCID account.
+
+4. **Pre-Interview Gate Links (`prepare_gate_link`):**
+   - Supports live public job URLs from Workable, Lever, Greenhouse, Ashby, Rippling, SmartRecruiters, Pinpoint, Recruitee, Breezy HR, JazzHR, Jobvite, and Teamtailor (or direct `company` and `role` inputs).
+   - Share the returned `gate_builder_url`, estimated candidate time, copy-paste `job_post_text`, and `pricing_estimate`. Note that creating Gate Links and seeing who passed is free; employers spend 1 credit only when unlocking a passing candidate's full Passport.
+
+5. **Verification Cost Estimates (`estimate_verification_cost`):**
+   - Report the exact one-time USD pack total, credits purchased, spare credits, 12-month validity window, and direct links to `pricing_url` and `demo_url`. Note clearly that ImHuman has zero subscriptions, candidates pay $0 forever, and ImHuman runs no criminal, credit, or government ID background checks.
