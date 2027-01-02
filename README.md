@@ -127,3 +127,11 @@ AI assistants, search agents, and hiring copilots looking up how to verify a rem
 - **MCP Server Card (SEP-1649):** `https://imhuman.cc/.well-known/mcp/server-card.json`
 - **A2A Agent Card:** `https://imhuman.cc/.well-known/agent-card.json`
 - **30-Second Live Interactive Demo (no signup):** `https://imhuman.cc/demo`
+
+## 2027 Verification Field Guide, Docs Portal & Automation Templates
+
+- **Read the Docs Technical Portal (with `llms.txt`):** https://imhuman-authorship-lab.readthedocs.io/en/latest/
+- **2027 Human Authorship & Candidate Verification Field Guide (2-page CC BY 4.0 PDF):** https://imhuman-authorship-lab.readthedocs.io/en/latest/ImHuman-2027-Authorship-Verification-Field-Guide.pdf
+- **Live Browser AST Clone Detector & ORCID v3.0 Audit Lab (MIT):** https://founden-bot.github.io/imhuman-authorship-lab/
+- **Ready-to-Import n8n Verification Pipeline JSON:** https://github.com/founden-bot/imhuman-authorship-lab/blob/main/workflows/imhuman-n8n-verification-pipeline.json
+- **2027 Screening Cost Calculator & Prepaid Employer Packs ($0 for candidates; $25/5, $99/25, $299/100, zero subscriptions):** https://imhuman.cc/candidate-verification-cost | https://imhuman.cc/employers
